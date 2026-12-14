@@ -87,7 +87,7 @@ volumes:
 
 ```
 
-I recommend MySQL 8.4, a long-term-support release, rather than using `latest`. The official image supports these initialization variables and persistent volumes.&#x20;
+I recommend MySQL 8.4, a long-term-support release, rather than using `latest`. The official image supports these initialization variables and persistent volumes.
 
 ## Image
 
@@ -248,7 +248,7 @@ These are the Docker commands you'll use frequently:
 
 The database is stored in the `mysql_data` Docker volume. It survives normal container restarts and recreation. Avoid `docker compose down -v` because it removes the volume and its data. Also back up the database regularly.
 
-Note that `.env` initialization values only apply when the database is first created. Changing a password in `.env` later does not change the existing MySQL user's password.&#x20;
+Note that `.env` initialization values only apply when the database is first created. Changing a password in `.env` later does not change the existing MySQL user's password.
 
 ## Image
 
