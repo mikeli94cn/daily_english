@@ -89,9 +89,7 @@ volumes:
 
 I recommend MySQL 8.4, a long-term-support release, rather than using `latest`. The official image supports these initialization variables and persistent volumes.&#x20;
 
-Image
-
-Docker Hub+1
+## Image
 
 Important: The port binding `127.0.0.1:3306:3306` allows connections from applications running directly on your Debian server. It does not expose MySQL to other computers.
 
@@ -183,12 +181,12 @@ exit;
 
 The connection address depends on where your application runs.
 
-| Application location | MySQL host | Port |
+| Application location        | MySQL host                                 | Port                         |
 | --------------------------- | ------------------------------------------ | ---------------------------- |
-| On Debian host | `127.0.0.1` | 3306 |
-| On another LAN computer | Debian server's LAN IP | 3306 |
-| In the same Compose project | `mysql` | 3306 |
-| In another Docker project | Shared Docker network name or host address | Depends on connection method |
+| On Debian host              | `127.0.0.1`                                | 3306                         |
+| On another LAN computer     | Debian server's LAN IP                     | 3306                         |
+| In the same Compose project | `mysql`                                    | 3306                         |
+| In another Docker project   | Shared Docker network name or host address | Depends on connection method |
 
 For example, if your Debian server's LAN address is `192.168.1.114`, an Ubuntu application would use:
 
@@ -238,23 +236,23 @@ For local development, `ddl-auto=update` can be convenient. For production, use 
 
 These are the Docker commands you'll use frequently:
 
-| Task | Command |
+| Task                  | Command                                         |
 | --------------------- | ----------------------------------------------- |
-| Check status | `docker ps -a` |
-| Stop MySQL | `docker stop mysql-server` |
-| Start MySQL | `docker start mysql-server` |
-| Restart MySQL | `docker restart mysql-server` |
-| View logs | `docker logs mysql-server` |
-| Enter container shell | `docker exec -it mysql-server bash` |
-| Enter MySQL client | `docker exec -it mysql-server mysql -u root -p` |
+| Check status          | `docker ps -a`                                  |
+| Stop MySQL            | `docker stop mysql-server`                      |
+| Start MySQL           | `docker start mysql-server`                     |
+| Restart MySQL         | `docker restart mysql-server`                   |
+| View logs             | `docker logs mysql-server`                      |
+| Enter container shell | `docker exec -it mysql-server bash`             |
+| Enter MySQL client    | `docker exec -it mysql-server mysql -u root -p` |
 
 The database is stored in the `mysql_data` Docker volume. It survives normal container restarts and recreation. Avoid `docker compose down -v` because it removes the volume and its data. Also back up the database regularly.
 
 Note that `.env` initialization values only apply when the database is first created. Changing a password in `.env` later does not change the existing MySQL user's password.&#x20;
 
-Image
+## Image
 
-Docker Hub
+## Docker Hub
 
 ## 8. A consideration for your existing WordPress installation
 
